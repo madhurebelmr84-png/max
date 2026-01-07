@@ -1,0 +1,27 @@
+# Conceptual CI/CD Pipeline Code Example
+stages:
+  - build
+  - test
+  - deploy
+
+build-job:
+  stage: build
+  script:
+    - echo "Building the application..."
+    - build_command # e.g., 'npm install' or 'docker build'
+  artifacts:
+    paths:
+      - build/app.jar
+
+test-job:
+  stage: test
+  script:
+    - echo "Running automated tests..."
+    - test_command # e.g., 'npm test' or 'pytest'
+
+deploy-job:
+  stage: deploy
+  script:
+    - echo "Deploying to production..."
+    - deploy_command # e.g., AWS or Kubernetes deployment script
+  environment: production
